@@ -16,29 +16,29 @@
 <body>
 	<nav class="navbar">
 		<button id="englishButton">English</button>
-        <button id="aboutButton">关于</button>
+		<button id="menuButton">菜单</button>
 		<a class="icon-btn" href="https://github.com/XiaofanDelta" target="_blank" rel="noopener noreferrer" title="GitHub">
 			<img src="https://skillicons.dev/icons?i=github&theme=dark" alt="GitHub">
 		</a>
 	</nav>
 
-    <main class="content">
-        <h1>关于我</h1>
-        <p>内容</p>
-    </main>
+	<main class="content">
+		<h1>关于我</h1>
+		<p>内容</p>
+	</main>
 
 	<script>
 		// 按钮获取
 		let englishButton = document.getElementById("englishButton")
-		let aboutButton = document.getElementById("aboutButton")
+		let menuButton = document.getElementById("menuButton")
 
 		// 监听
 		englishButton.addEventListener("click", () => {
-			window.location.href = "/en/menu"
+			window.location.href = "/en/about"
 		})
 
-		aboutButton.addEventListener("click", () => {
-			window.location.href = "/zh/about"
+		menuButton.addEventListener("click", () => {
+			window.location.href = "/zh/menu"
 		})
 	</script>
 </body>

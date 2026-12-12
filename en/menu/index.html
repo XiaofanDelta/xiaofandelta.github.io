@@ -16,6 +16,7 @@
 <body>
 	<nav class="navbar">
 		<button id="chineseButton">中文</button>
+		<button id="aboutButton">About</button>
 		<a class="icon-btn" href="https://github.com/XiaofanDelta" target="_blank" rel="noopener noreferrer" title="GitHub">
 			<img src="https://skillicons.dev/icons?i=github&theme=dark" alt="GitHub">
 		</a>
@@ -24,10 +25,14 @@
 	<script>
 		// 按钮获取
 		let chineseButton = document.getElementById("chineseButton")
+		let aboutButton = document.getElementById("aboutButton")
 
 		// 监听
 		chineseButton.addEventListener("click", () => {
 			window.location.href = "/zh/menu"
+		})
+		aboutButton.addEventListener("click", () => {
+			window.location.href = "/en/about"
 		})
 	</script>
 </body>
