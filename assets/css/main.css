@@ -84,3 +84,20 @@ button:active {
 	width: 24px;
 	height: 24px;
 }
+
+.corner-img {
+	position: fixed;
+	bottom: 20px;
+	right: 20px;
+	width: 60px;
+	height: auto;
+	border-radius: 8px;
+	opacity: 0.8;
+	transition: opacity 0.2s, transform 0.2s;
+	z-index: 100;
+}
+
+.corner-img:hover {
+	opacity: 1;
+	transform: scale(1.05);
+}
