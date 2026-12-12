@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="CMC - Create: More Chunks, a Create-themed Minecraft modpack">
+	<meta name="author" content="XiaofanDelta">
+	<meta name="theme-color" content="#1B1919">
+
+	<link rel="stylesheet" href="/assets/css/main.css">
+	<link rel="icon" type="image/png" href="/assets/images/favicon.png">
+
+	<title>CMC</title>
+</head>
+
+<body>
+	<nav class="navbar">
+		<button id="englishButton">English</button>
+		<button id="aboutButton">About</button>
+		<button id="menuButton">Menu</button>
+		<a class="icon-btn" href="https://github.com/XiaofanDelta" target="_blank" rel="noopener noreferrer"
+			title="GitHub">
+			<img src="https://skillicons.dev/icons?i=github&theme=dark" alt="GitHub">
+		</a>
+	</nav>
+
+	<main class="content">
+		<h1>Create: More Chunks</h1>
+		<p class="project-desc">A Minecraft modpack centered around Create</p>
+
+		<section class="project-section">
+			<h2>Introduction</h2>
+			<p>CMC is a Forge Create-themed modpack made by Delta, the sequel and full revamp of CMC (1.19.2).
+				The modpack is still growing — it is currently in the Alpha stage, so only part of the content is
+				playable. Updates will keep rolling out, and you are welcome to share your thoughts as you play.</p>
+			<p>The gameplay keeps the familiar pace of the original: start with an Andesite Alloy, push your way into
+				the industrial age, and use Create-style machinery to solve old problems like redstone, energy and
+				storage. The modpack doesn't focus on combat — it's more about building at your own pace and
+				discovering things on your own.</p>
+		</section>
+
+		<section class="project-section">
+			<h2>Version Information</h2>
+			<ul>
+				<li>Forge <code>1.20.1-47.4.0</code></li>
+				<li>Built around the Create mod family, with KubeJS for scripting extensions</li>
+			</ul>
+		</section>
+
+		<section class="project-section">
+			<h2>Bug Reports</h2>
+			<p>Run into a bug? Please let us know — the modpack is still in Alpha, and your reports are exactly how
+				it gets better.</p>
+			<ul>
+				<li><a href="https://github.com/XiaofanDelta/CreateMoreChunk/issues" target="_blank"
+						rel="noopener noreferrer">GitHub Issues</a> is recommended — it keeps reports easy to track
+					and follow up on</li>
+				<li>You can also leave a comment under related videos on my <a
+						href="https://space.bilibili.com/" target="_blank" rel="noopener noreferrer">Bilibili
+						page</a>, or join the group chat to talk</li>
+			</ul>
+		</section>
+
+		<section class="project-section">
+			<h2>Modpack Structure</h2>
+			<p>Want to tweak the modpack yourself or take part in development? Here is a look at the directory
+				layout:</p>
+			<ul>
+				<li><code>config/</code>, <code>defaultconfigs/</code>: mod configurations</li>
+				<li><code>hotai/</code>: hot-update related files</li>
+				<li><code>kubejs/</code>: script content, with six subdirectories — client / config / data / server
+					/ startup / assets</li>
+				<li><code>ldlib/</code>, <code>mods/</code>, <code>resourcepacks/</code>, <code>schematics/</code>:
+					dependency library, mods, resource packs and schematics</li>
+				<li><code>icon.png</code> and five companion documents</li>
+			</ul>
+		</section>
+
+		<section class="project-section">
+			<h2>Development Workspace</h2>
+			<p>The following is not shipped with the modpack — it is here for collaborators working on development:</p>
+			<ul>
+				<li><code>docs/</code>: design documents — if you are new, start with Worldview, then Gameflow, then
+					the rest as needed</li>
+				<li><code>export/</code>: release process related files</li>
+				<li><code>icon/</code>, <code>images/</code>: icon and art source files</li>
+				<li><code>todo/</code>: to-do tracking</li>
+				<li>Tool scripts: <code>Convert.py</code> (hash verification), <code>CheckVersion.py</code> (version
+					number checks), <code>CheckModsList.py</code> (mod list completion)</li>
+				<li><code>ModsList.csv</code> and the update blacklist</li>
+			</ul>
+		</section>
+
+		<section class="project-section">
+			<h2>Related Links</h2>
+			<ul>
+				<li><a href="https://github.com/XiaofanDelta/CreateMoreChunk" target="_blank"
+						rel="noopener noreferrer">GitHub repository</a></li>
+				<li><a href="https://github.com/XiaofanDelta/CreateMoreChunk/issues" target="_blank"
+						rel="noopener noreferrer">Bug reports - Issues</a></li>
+				<li><a href="https://github.com/XiaofanDelta/CreateMoreChunk/blob/main/UpdateLogs.md" target="_blank"
+						rel="noopener noreferrer">Changelog - UpdateLogs.md</a></li>
+				<li><a href="https://github.com/XiaofanDelta/CreateMoreChunk/blob/main/CONTRIBUTING.md" target="_blank"
+						rel="noopener noreferrer">Contributing guide - CONTRIBUTING.md</a></li>
+				<li><a href="https://github.com/XiaofanDelta/CreateMoreChunk/blob/main/License.md" target="_blank"
+						rel="noopener noreferrer">License - License.md</a></li>
+				<li><a href="https://space.bilibili.com/" target="_blank" rel="noopener noreferrer">Author's Bilibili
+						page</a></li>
+			</ul>
+			<p>Want to help out? Take a look at the contributing guide first — you are welcome to join in and make
+				CMC better together.</p>
+		</section>
+	</main>
+
+	<img src="/assets/images/by_delta.png" alt="Delta" class="corner-img">
+
+	<script>
+		let menuButton = document.getElementById("menuButton")
+		let englishButton = document.getElementById("englishButton")
+		let aboutButton = document.getElementById("aboutButton")
+
+		menuButton.addEventListener("click", () => {
+			window.location.href = "/en/menu"
+		})
+		englishButton.addEventListener("click", () => {
+			localStorage.setItem("lang", "zh")
+			window.location.href = "/zh/projects/cmc"
+		})
+		aboutButton.addEventListener("click", () => {
+			window.location.href = "/en/about"
+		})
+	</script>
+</body>
+
+</html>

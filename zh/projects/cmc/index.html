@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="CMC - Create: More Chunks, 一个机械动力主题的 Minecraft 整合包">
+	<meta name="author" content="XiaofanDelta">
+	<meta name="theme-color" content="#1B1919">
+
+	<link rel="stylesheet" href="/assets/css/main.css">
+	<link rel="icon" type="image/png" href="/assets/images/favicon.png">
+
+	<title>CMC</title>
+</head>
+
+<body>
+	<nav class="navbar">
+		<button id="englishButton">English</button>
+		<button id="aboutButton">关于</button>
+		<button id="menuButton">菜单</button>
+		<a class="icon-btn" href="https://github.com/XiaofanDelta" target="_blank" rel="noopener noreferrer"
+			title="GitHub">
+			<img src="https://skillicons.dev/icons?i=github&theme=dark" alt="GitHub">
+		</a>
+	</nav>
+
+	<main class="content">
+		<h1>Create: More Chunks</h1>
+		<p class="project-desc">一个以机械动力为核心的 Minecraft 整合包</p>
+
+		<section class="project-section">
+			<h2>项目介绍</h2>
+			<p>CMC 是 Delta 制作的 Forge 机械动力整合包, 也是 CMC (1.19.2) 的续作与全面改良. 整合包还在成长中, 目前处于
+				Alpha 阶段——只能玩部分内容, 但内容会持续更新, 欢迎边玩边提意见. </p>
+			<p>玩法上延续了前作熟悉的节奏: 从安山合金起步, 一路推进到工业时代, 用机械动力的方式解决红石、能源、存储这些老问题. 
+				整合包不主打战斗, 更希望你慢慢搭、慢慢发现. </p>
+		</section>
+
+		<section class="project-section">
+			<h2>版本信息</h2>
+			<ul>
+				<li>Forge <code>1.20.1-47.4.0</code></li>
+				<li>以 Create 系列模组为核心, 搭配 KubeJS 做脚本扩展</li>
+			</ul>
+		</section>
+
+		<section class="project-section">
+			<h2>问题反馈</h2>
+			<p>遇到 BUG 请务必告诉我们——整合包还在 Alpha 阶段, 你的反馈就是它变好的方式. </p>
+			<ul>
+				<li>推荐走 <a href="https://github.com/XiaofanDelta/CreateMoreChunk/issues" target="_blank"
+						rel="noopener noreferrer">GitHub Issues</a>, 方便追踪处理进度</li>
+				<li>也可以在我的 <a href="https://space.bilibili.com/" target="_blank" rel="noopener noreferrer">Bilibili
+						主页</a>相关视频评论区留言, 或加入群聊交流</li>
+			</ul>
+		</section>
+
+		<section class="project-section">
+			<h2>整合包结构</h2>
+			<p>想自己动手改包、或者参与开发的话, 可以先了解一下目录结构: </p>
+			<ul>
+				<li><code>config/</code>、<code>defaultconfigs/</code>: 模组配置</li>
+				<li><code>hotai/</code>: 热更新相关</li>
+				<li><code>kubejs/</code>: 脚本内容, 含 client / config / data / server / startup / assets 六个子目录</li>
+				<li><code>ldlib/</code>、<code>mods/</code>、<code>resourcepacks/</code>、<code>schematics/</code>: 依赖库、模组、资源包与投影</li>
+				<li><code>icon.png</code> 及五份配套文档</li>
+			</ul>
+		</section>
+
+		<section class="project-section">
+			<h2>开发工作区</h2>
+			<p>以下内容不随整合包发布, 仅供参与开发的合作者参考: </p>
+			<ul>
+				<li><code>docs/</code>: 设计文档, 新人建议按 Worldview 至 Gameflow 再到其余按需的顺序阅读</li>
+				<li><code>export/</code>: 发布流程相关</li>
+				<li><code>icon/</code>、<code>images/</code>: 图标与素材源文件</li>
+				<li><code>todo/</code>: 待办事项追踪</li>
+				<li>工具脚本: <code>Convert.py</code> (哈希校验) 、<code>CheckVersion.py</code> (版本号核对) 、<code>CheckModsList.py</code> (模组清单补全) </li>
+				<li><code>ModsList.csv</code> 与更新黑名单</li>
+			</ul>
+		</section>
+
+		<section class="project-section">
+			<h2>相关链接</h2>
+			<ul>
+				<li><a href="https://github.com/XiaofanDelta/CreateMoreChunk" target="_blank"
+						rel="noopener noreferrer">GitHub 仓库</a></li>
+				<li><a href="https://github.com/XiaofanDelta/CreateMoreChunk/issues" target="_blank"
+						rel="noopener noreferrer">问题反馈 - Issues</a></li>
+				<li><a href="https://github.com/XiaofanDelta/CreateMoreChunk/blob/main/UpdateLogs.md" target="_blank"
+						rel="noopener noreferrer">更新日志 - UpdateLogs.md</a></li>
+				<li><a href="https://github.com/XiaofanDelta/CreateMoreChunk/blob/main/CONTRIBUTING.md" target="_blank"
+						rel="noopener noreferrer">协作规范 - CONTRIBUTING.md</a></li>
+				<li><a href="https://github.com/XiaofanDelta/CreateMoreChunk/blob/main/License.md" target="_blank"
+						rel="noopener noreferrer">许可证 - License.md</a></li>
+				<li><a href="https://space.bilibili.com/" target="_blank" rel="noopener noreferrer">作者 Bilibili 主页</a></li>
+			</ul>
+			<p>想参与开发的话, 先看看协作规范, 欢迎一起把 CMC 做得更好. </p>
+		</section>
+	</main>
+
+	<img src="/assets/images/by_delta.png" alt="Delta" class="corner-img">
+
+	<script>
+		let menuButton = document.getElementById("menuButton")
+		let englishButton = document.getElementById("englishButton")
+		let aboutButton = document.getElementById("aboutButton")
+
+		menuButton.addEventListener("click", () => {
+			window.location.href = "/zh/menu"
+		})
+		englishButton.addEventListener("click", () => {
+			localStorage.setItem("lang", "en")
+			window.location.href = "/en/projects/cmc"
+		})
+		aboutButton.addEventListener("click", () => {
+			window.location.href = "/zh/about"
+		})
+	</script>
+</body>
+
+</html>
