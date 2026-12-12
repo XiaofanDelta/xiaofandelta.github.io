@@ -4,10 +4,10 @@
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<meta name="description" content="Jumping to memu...">
+	<meta name="description" content="Jumping to menu...">
 	<meta name="author" content="XiaofanDelta">
 	<meta name="theme-color" content="#1B1919">
-	<meta http-equiv="refresh" content="1; url=https://xiaofandelta.github.io/en/menu">
+	<meta http-equiv="refresh" content="3; url=https://xiaofandelta.github.io/en/menu">
 
 	<link rel="stylesheet" href="/css/main.css">
 
@@ -18,6 +18,23 @@
 	<p>Loading menu page... If jump failed, click
 		<a href="https://xiaofandelta.github.io/en/menu">here</a>.
 	</p>
+
+	<script>
+		// 选择函数
+		let langChoose = (value) => value?.toLowerCase()?.startsWith("zh") ? "zh" : "en"
+
+		// 读取上次手动选择的语言
+		let savedLang = localStorage.getItem("lang")
+
+		// 检测浏览器语言
+		let browserLang = (navigator.languages && navigator.languages[0]) || navigator.language || "en"
+
+		// 最终语言
+		let lang = langChoose(savedLang || browserLang)
+
+		// 跳转到对应语言的菜单页
+		location.replace(`https://xiaofandelta.github.io/${lang}/menu`)
+	</script>
 </body>
 
 </html>
