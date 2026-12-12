@@ -16,7 +16,7 @@
 
 <body>
 	<nav class="navbar">
-		<button id="chineseButton">中文</button>
+		<button id="englishButton">English</button>
 		<button id="menuButton">Menu</button>
 		<a class="icon-btn" href="https://github.com/XiaofanDelta" target="_blank" rel="noopener noreferrer"
 			title="GitHub">
@@ -25,17 +25,57 @@
 	</nav>
 
 	<main class="content">
-		<h1>About Me</h1>
-		<p>Context</p>
+		<h1>About</h1>
+		<p class="project-desc">This is Delta's little corner - where I write Java, make games and build modpacks.</p>
+
+		<section class="project-section">
+			<h2>About Me</h2>
+			<p>I'm Delta, a developer.
+				My day-to-day work is writing Java mini-games and Minecraft modpacks, and I occasionally tinker with other small tools.</p>
+			<p>I believe in the joy of "build slowly, discover slowly" - whether I'm building a modpack or making a small game,
+				what matters is every bit of trial and error and every "oh, it can also do that" moment along the way.</p>
+		</section>
+
+		<section class="project-section">
+			<h2>About This Site</h2>
+			<p>This is my hand-written personal homepage: no frameworks, just HTML and CSS, a dark theme with pixel-art elements,
+				bilingual in Chinese and English. It's both my project showcase and a place where I record what I've been up to.
+				Each project gets a card; click through to see the introduction, build instructions and changelog.</p>
+		</section>
+
+		<section class="project-section">
+			<h2>Projects I'm Working On</h2>
+			<ul>
+				<li><a href="/en/projects/dtale">DTale</a> - a small game written in Java, built on JDK 25 with Swing/AWT and Maven,
+					with logic separated from the UI and no third-party game engine</li>
+				<li><a href="/en/projects/cmc">Create: More Chunks (CMC)</a> - a Create-themed Minecraft modpack on Forge,
+					extended with KubeJS scripts, currently in the Alpha stage - feel free to play and share feedback</li>
+			</ul>
+			<p>Curious how they're coming along? Just click the links above.
+				Issues on the GitHub repos are welcome too.</p>
+		</section>
+
+		<section class="project-section">
+			<h2>Contact Me</h2>
+			<ul>
+				<li>GitHub: <a href="https://github.com/XiaofanDelta" target="_blank"
+						rel="noopener noreferrer">XiaofanDelta</a>,
+					where the source code and issues live</li>
+				<li>Bilibili: <a href="https://space.bilibili.com/3493113756649612" target="_blank"
+						rel="noopener noreferrer">My Bilibili page</a>,
+					for modpack videos and group chat links</li>
+			</ul>
+			<p>Found a bug, have a suggestion, or just want to chat about Java and modpacks - come find me.</p>
+		</section>
 	</main>
 
+	<img src="/assets/images/by_delta.png" alt="Delta" class="corner-img">
+
 	<script>
-		// 按钮获取
-		let chineseButton = document.getElementById("chineseButton")
+		let englishButton = document.getElementById("englishButton")
 		let menuButton = document.getElementById("menuButton")
 
-		// 监听
-		chineseButton.addEventListener("click", () => {
+		englishButton.addEventListener("click", () => {
 			localStorage.setItem("lang", "zh")
 			window.location.href = "/zh/about"
 		})
