@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="DTale - A Java project">
+	<meta name="author" content="XiaofanDelta">
+	<meta name="theme-color" content="#1B1919">
+
+	<link rel="stylesheet" href="/assets/css/main.css">
+
+	<title>DTale</title>
+</head>
+
+<body>
+	<nav class="navbar">
+		<button id="chineseButton">中文</button>
+		<button id="menuButton">Menu</button>
+		<a class="icon-btn" href="https://github.com/XiaofanDelta" target="_blank" rel="noopener noreferrer"
+			title="GitHub">
+			<img src="https://skillicons.dev/icons?i=github&theme=dark" alt="GitHub">
+		</a>
+	</nav>
+
+	<main class="content">
+		<h1>DTale</h1>
+		<p class="project-desc">A small game written in Java</p>
+
+		<section class="project-section">
+			<h2>Introduction</h2>
+			<p>DTale is a Java small game built on JDK 25 and Swing/AWT, using Maven for building. Logic is separated
+				from the UI, and no third-party game engine is used.</p>
+			<p>Currently implemented infrastructure includes the startup flow (splash screen to main menu), themes and
+				pixel fonts, a general image widget, multi-language support, configuration, JSON and log files. There is
+				no official game yet; the "Start Game" button in the main menu currently only logs a message.</p>
+			<p>The main menu supports <code>W</code> / <code>S</code> or <code>↑</code> / <code>↓</code> to switch
+				buttons and <code>Enter</code> to activate; mouse hover and click work as well. Current button status:
+				Start Game (logs only), Settings (language and key bindings can be changed), Locked (placeholder), Exit.
+			</p>
+		</section>
+
+		<section class="project-section">
+			<h2>Requirements</h2>
+			<ul>
+				<li>JDK 25 or higher (current development version 25.0.2)</li>
+				<li>Apache Maven 3.9+, the Maven Wrapper provided with the repository is recommended; run
+					<code>.\mvnw -v</code> and wait for the version output to confirm setup is complete
+				</li>
+				<li>IntelliJ IDEA (optional)</li>
+			</ul>
+		</section>
+
+		<section class="project-section">
+			<h2>Build &amp; Run</h2>
+			<ul>
+				<li>Build: <code>./mvnw -B package</code>, output is located in <code>target/</code></li>
+				<li>Run: <code>java -jar target/dtale-Unreleased-jar-with-dependencies.jar</code> (fat jar with all
+					dependencies)</li>
+				<li>Debug mode: append the <code>--debug</code> argument to output DEBUG logs</li>
+				<li>Specify language: append <code>--lang en_us</code> (or <code>zh_cn</code>, <code>auto</code>), which
+					takes priority over the configuration file; <code>auto</code> follows the system language</li>
+			</ul>
+		</section>
+
+		<section class="project-section">
+			<h2>Tech Stack &amp; Dependencies</h2>
+			<ul>
+				<li>Java 100% (Swing / AWT, built with Maven)</li>
+				<li>Gson 2.11.0: parsing JSON configuration and language files</li>
+				<li>JUnit Jupiter 5.11.4: unit testing (test scope)</li>
+				<li>maven-assembly-plugin 3.7.1: packaging the executable jar with dependencies</li>
+			</ul>
+		</section>
+
+		<section class="project-section">
+			<h2>Runtime Files</h2>
+			<ul>
+				<li><code>configs/dtale.json</code>: generated automatically on first launch; missing fields are filled
+					with defaults and written back, and a corrupted file is backed up as <code>.bak</code> and rebuilt
+				</li>
+				<li><code>logs/dtale.log</code>: writing and clearing on startup are controlled by
+					<code>init.enable_log</code> / <code>init.clear_log</code>
+				</li>
+				<li>Language files are located in <code>src/main/resources/lang/</code>, with <code>en_us.json</code> as
+					the default; missing keys fall back automatically</li>
+			</ul>
+		</section>
+
+		<section class="project-section">
+			<h2>Related Links</h2>
+			<ul>
+				<li><a href="https://github.com/XiaofanDelta/DTale" target="_blank" rel="noopener noreferrer">GitHub
+						Repository</a></li>
+				<li><a href="https://github.com/XiaofanDelta/DTale/blob/main/CONTRIBUTING.md" target="_blank"
+						rel="noopener noreferrer">Contributing Guide - CONTRIBUTING.md</a></li>
+				<li><a href="https://github.com/XiaofanDelta/DTale/blob/main/UpdateLogs.md" target="_blank"
+						rel="noopener noreferrer">Changelog - UpdateLogs.md</a></li>
+			</ul>
+			<p>License: GNU LGPLv3</p>
+		</section>
+	</main>
+
+	<img src="/assets/images/by_delta.png" alt="Delta" class="corner-img">
+
+	<script>
+		let menuButton = document.getElementById("menuButton")
+		let chineseButton = document.getElementById("chineseButton")
+
+		menuButton.addEventListener("click", () => {
+			window.location.href = "/zh/menu"
+		})
+
+		chineseButton.addEventListener("click", () => {
+			localStorage.setItem("lang", "zh")
+			window.location.href = "/zh/projects/dtale"
+		})
+	</script>
+</body>
+
+</html>
