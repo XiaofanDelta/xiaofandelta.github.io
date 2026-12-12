@@ -21,3 +21,8 @@ button:hover {
 	background-color: #886466;
 	border-color: #544142;
 }
+
+button:active {
+	background-color: #352728;
+	transform: scale(0.98);
+}
