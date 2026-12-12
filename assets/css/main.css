@@ -103,7 +103,7 @@ button:active {
 }
 
 .project-desc {
-	color: #aaa;
+	color: #A79C9C;
 	font-size: 1.1em;
 	margin-bottom: 2em;
 }
@@ -113,29 +113,77 @@ button:active {
 }
 
 .project-section h2 {
-	color: #fff;
-	border-left: 4px solid #666;
+	color: #DCC0C2;
+	border-left: 4px solid #7C6E6F;
 	padding-left: 12px;
 	margin-bottom: 0.5em;
 }
 
 .project-section ul {
 	padding-left: 1.5em;
-	color: #ccc;
+	color: #BAA2A3;
 }
 
 .project-section code {
-	background: #2a2a2a;
+	background: #383233;
 	padding: 2px 6px;
 	border-radius: 4px;
 	font-family: monospace;
 }
 
 .project-section a {
-	color: #8ab4f8;
+	color: #8AB4F8;
 	text-decoration: none;
 }
 
 .project-section a:hover {
 	text-decoration: underline;
+}
+
+.card-grid {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 20px;
+	padding: 20px;
+}
+
+.project-card {
+	display: block;
+	width: 280px;
+	background: #362E2E;
+	border: 1px solid #4F4445;
+	border-radius: 12px;
+	padding: 20px;
+	text-decoration: none;
+	color: #EAD7D8;
+	transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.project-card:hover {
+	border-color: #8ab4f8;
+	transform: translateY(-3px);
+	box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+}
+
+.project-card h3 {
+	margin: 0 0 8px;
+	font-size: 1.3em;
+	color: #DCC0C2;
+}
+
+.project-card p {
+	margin: 0 0 12px;
+	color: #A79C9C;
+	font-size: 0.95em;
+	line-height: 1.5;
+}
+
+.project-card .card-tags {
+	display: inline-block;
+	background: #261F1F;
+	color: #8ab4f8;
+	font-size: 0.8em;
+	padding: 4px 10px;
+	border-radius: 999px;
+	border: 1px solid #7C6E6F;
 }
