@@ -2,108 +2,112 @@
 <html lang="zh-CN">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="DTale - 一个 Java 项目">
-    <meta name="author" content="XiaofanDelta">
-    <meta name="theme-color" content="#1B1919">
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="DTale - 一个 Java 项目">
+	<meta name="author" content="XiaofanDelta">
+	<meta name="theme-color" content="#1B1919">
 
-    <link rel="stylesheet" href="/assets/css/main.css">
+	<link rel="stylesheet" href="/assets/css/main.css">
 
-    <title>DTale</title>
+	<title>DTale</title>
 </head>
 
 <body>
-    <nav class="navbar">
-        <button id="englishButton">English</button>
-        <button id="menuButton">菜单</button>
-        <a class="icon-btn" href="https://github.com/XiaofanDelta" target="_blank" rel="noopener noreferrer"
-            title="GitHub">
-            <img src="https://skillicons.dev/icons?i=github&theme=dark" alt="GitHub">
-        </a>
-    </nav>
+	<nav class="navbar">
+		<button id="englishButton">English</button>
+		<button id="aboutButton">关于</button>
+		<button id="menuButton">菜单</button>
+		<a class="icon-btn" href="https://github.com/XiaofanDelta" target="_blank" rel="noopener noreferrer"
+			title="GitHub">
+			<img src="https://skillicons.dev/icons?i=github&theme=dark" alt="GitHub">
+		</a>
+	</nav>
 
-    <main class="content">
-        <h1>DTale</h1>
-        <p class="project-desc">一个 Java 编写的小游戏</p>
+	<main class="content">
+		<h1>DTale</h1>
+		<p class="project-desc">一个 Java 编写的小游戏</p>
 
-        <section class="project-section">
-            <h2>项目介绍</h2>
-            <p>DTale 是一个基于 JDK 25 与 Swing/AWT 的 Java 小游戏, 使用 Maven 构建. 逻辑与界面分离, 不使用第三方游戏引擎. </p>
-            <p>当前已实现启动链路 (闪屏到主菜单) 、主题与像素字体、通用图片控件、多语言、配置、JSON 与日志文件等基础设施; 尚无正式小游戏, 主菜单的"开始游戏"目前只记录日志. </p>
-            <p>主菜单支持 <code>W</code> / <code>S</code> 或 <code>↑</code> / <code>↓</code> 切换按钮、<code>Enter</code> 激活,
-                鼠标悬停与点击同样可用. 按钮现状: 开始游戏 (仅日志) 、设置 (可切换语言与键位) 、已锁定 (占位) 、退出. </p>
-        </section>
+		<section class="project-section">
+			<h2>项目介绍</h2>
+			<p>DTale 是一个基于 JDK 25 与 Swing/AWT 的 Java 小游戏, 使用 Maven 构建. 逻辑与界面分离, 不使用第三方游戏引擎. </p>
+			<p>当前已实现启动链路 (闪屏到主菜单) 、主题与像素字体、通用图片控件、多语言、配置、JSON 与日志文件等基础设施; 尚无正式小游戏, 主菜单的"开始游戏"目前只记录日志. </p>
+			<p>主菜单支持 <code>W</code> / <code>S</code> 或 <code>↑</code> / <code>↓</code> 切换按钮、<code>Enter</code> 激活,
+				鼠标悬停与点击同样可用. 按钮现状: 开始游戏 (仅日志) 、设置 (可切换语言与键位) 、已锁定 (占位) 、退出. </p>
+		</section>
 
-        <section class="project-section">
-            <h2>环境要求</h2>
-            <ul>
-                <li>JDK 25 或更高版本 (当前开发版本 25.0.2) </li>
-                <li>Apache Maven 3.9+, 推荐直接使用随仓库提供的 Maven Wrapper, 运行 <code>.\mvnw -v</code>, 等输出版本信息后说明已配置完成</li>
-                <li>IntelliJ IDEA (可选) </li>
-            </ul>
-        </section>
+		<section class="project-section">
+			<h2>环境要求</h2>
+			<ul>
+				<li>JDK 25 或更高版本 (当前开发版本 25.0.2) </li>
+				<li>Apache Maven 3.9+, 推荐直接使用随仓库提供的 Maven Wrapper, 运行 <code>.\mvnw -v</code>, 等输出版本信息后说明已配置完成</li>
+				<li>IntelliJ IDEA (可选) </li>
+			</ul>
+		</section>
 
-        <section class="project-section">
-            <h2>构建与运行</h2>
-            <ul>
-                <li>构建: <code>./mvnw -B package</code>, 产物位于 <code>target/</code></li>
-                <li>运行: <code>java -jar target/dtale-Unreleased-jar-with-dependencies.jar</code> (带全部依赖的 fat jar) </li>
-                <li>调试模式: 追加 <code>--debug</code> 参数, 输出 DEBUG 日志</li>
-                <li>指定语言: 追加 <code>--lang en_us</code> (或 <code>zh_cn</code>、<code>auto</code>) , 优先级高于配置文件,
-                    <code>auto</code> 跟随系统语言</li>
-            </ul>
-        </section>
+		<section class="project-section">
+			<h2>构建与运行</h2>
+			<ul>
+				<li>构建: <code>./mvnw -B package</code>, 产物位于 <code>target/</code></li>
+				<li>运行: <code>java -jar target/dtale-Unreleased-jar-with-dependencies.jar</code> (带全部依赖的 fat jar) </li>
+				<li>调试模式: 追加 <code>--debug</code> 参数, 输出 DEBUG 日志</li>
+				<li>指定语言: 追加 <code>--lang en_us</code> (或 <code>zh_cn</code>、<code>auto</code>) , 优先级高于配置文件,
+					<code>auto</code> 跟随系统语言</li>
+			</ul>
+		</section>
 
-        <section class="project-section">
-            <h2>技术栈与依赖</h2>
-            <ul>
-                <li>Java 100% (Swing / AWT, Maven 构建) </li>
-                <li>Gson 2.11.0: JSON 配置与语言文件解析</li>
-                <li>JUnit Jupiter 5.11.4: 单元测试 (test scope) </li>
-                <li>maven-assembly-plugin 3.7.1: 打包带依赖的可执行 jar</li>
-            </ul>
-        </section>
+		<section class="project-section">
+			<h2>技术栈与依赖</h2>
+			<ul>
+				<li>Java 100% (Swing / AWT, Maven 构建) </li>
+				<li>Gson 2.11.0: JSON 配置与语言文件解析</li>
+				<li>JUnit Jupiter 5.11.4: 单元测试 (test scope) </li>
+				<li>maven-assembly-plugin 3.7.1: 打包带依赖的可执行 jar</li>
+			</ul>
+		</section>
 
-        <section class="project-section">
-            <h2>运行期文件</h2>
-            <ul>
-                <li><code>configs/dtale.json</code>: 首次启动自动生成; 缺失字段补默认值并回写, 文件损坏时备份为 <code>.bak</code> 并重建</li>
-                <li><code>logs/dtale.log</code>: 由 <code>init.enable_log</code> / <code>init.clear_log</code> 控制写入与启动清空
-                </li>
-                <li>语言文件位于 <code>src/main/resources/lang/</code>, <code>en_us.json</code> 为默认, 缺 key 自动回退</li>
-            </ul>
-        </section>
+		<section class="project-section">
+			<h2>运行期文件</h2>
+			<ul>
+				<li><code>configs/dtale.json</code>: 首次启动自动生成; 缺失字段补默认值并回写, 文件损坏时备份为 <code>.bak</code> 并重建</li>
+				<li><code>logs/dtale.log</code>: 由 <code>init.enable_log</code> / <code>init.clear_log</code> 控制写入与启动清空
+				</li>
+				<li>语言文件位于 <code>src/main/resources/lang/</code>, <code>en_us.json</code> 为默认, 缺 key 自动回退</li>
+			</ul>
+		</section>
 
-        <section class="project-section">
-            <h2>相关链接</h2>
-            <ul>
-                <li><a href="https://github.com/XiaofanDelta/DTale" target="_blank" rel="noopener noreferrer">GitHub
-                        仓库</a></li>
-                <li><a href="https://github.com/XiaofanDelta/DTale/blob/main/CONTRIBUTING.md" target="_blank"
-                        rel="noopener noreferrer">协作规范 - CONTRIBUTING.md</a></li>
-                <li><a href="https://github.com/XiaofanDelta/DTale/blob/main/UpdateLogs.md" target="_blank"
-                        rel="noopener noreferrer">更新日志 - UpdateLogs.md</a></li>
-            </ul>
-            <p>许可证: GNU LGPLv3</p>
-        </section>
-    </main>
+		<section class="project-section">
+			<h2>相关链接</h2>
+			<ul>
+				<li><a href="https://github.com/XiaofanDelta/DTale" target="_blank" rel="noopener noreferrer">GitHub
+						仓库</a></li>
+				<li><a href="https://github.com/XiaofanDelta/DTale/blob/main/CONTRIBUTING.md" target="_blank"
+						rel="noopener noreferrer">协作规范 - CONTRIBUTING.md</a></li>
+				<li><a href="https://github.com/XiaofanDelta/DTale/blob/main/UpdateLogs.md" target="_blank"
+						rel="noopener noreferrer">更新日志 - UpdateLogs.md</a></li>
+			</ul>
+			<p>许可证: GNU LGPLv3</p>
+		</section>
+	</main>
 
-    <img src="/assets/images/by_delta.png" alt="Delta" class="corner-img">
+	<img src="/assets/images/by_delta.png" alt="Delta" class="corner-img">
 
-    <script>
-        let menuButton = document.getElementById("menuButton")
-        let englishButton = document.getElementById("englishButton")
+	<script>
+		let menuButton = document.getElementById("menuButton")
+		let englishButton = document.getElementById("englishButton")
+		let aboutButton = document.getElementById("aboutButton")
 
-        menuButton.addEventListener("click", () => {
-            window.location.href = "/zh/menu"
-        })
-
-        englishButton.addEventListener("click", () => {
-            localStorage.setItem("lang", "en")
-            window.location.href = "/en/projects/dtale"
-        })
-    </script>
+		menuButton.addEventListener("click", () => {
+			window.location.href = "/zh/menu"
+		})
+		englishButton.addEventListener("click", () => {
+			localStorage.setItem("lang", "en")
+			window.location.href = "/en/projects/dtale"
+		})
+		aboutButton.addEventListener("click", () => {
+			window.location.href = "/en/about"
+		})
+	</script>
 </body>
 
 </html>
