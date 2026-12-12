@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="关于">
+	<meta name="author" content="XiaofanDelta">
+	<meta name="theme-color" content="#1B1919">
+
+	<link rel="stylesheet" href="/css/main.css">
+
+	<title>D-关于</title>
+</head>
+
+<body>
+	<nav class="navbar">
+		<button id="englishButton">English</button>
+        <button id="aboutButton">关于</button>
+		<a class="icon-btn" href="https://github.com/XiaofanDelta" target="_blank" rel="noopener noreferrer" title="GitHub">
+			<img src="https://skillicons.dev/icons?i=github&theme=dark" alt="GitHub">
+		</a>
+	</nav>
+
+    <main class="content">
+        <h1>关于我</h1>
+        <p>内容</p>
+    </main>
+
+	<script>
+		// 按钮获取
+		let englishButton = document.getElementById("englishButton")
+		let aboutButton = document.getElementById("aboutButton")
+
+		// 监听
+		englishButton.addEventListener("click", () => {
+			window.location.href = "/en/menu"
+		})
+
+		aboutButton.addEventListener("click", () => {
+			window.location.href = "/zh/about"
+		})
+	</script>
+</body>
+
+</html>

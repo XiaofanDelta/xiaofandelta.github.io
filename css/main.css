@@ -6,6 +6,13 @@ body {
 	padding: 20px;
 }
 
+.content {
+	max-width: 800px;
+	margin: 40px auto;
+	padding: 0 20px;
+	line-height: 1.8;
+}
+
 button {
 	background-color: #594142;
 	color: #EAD7D8;
