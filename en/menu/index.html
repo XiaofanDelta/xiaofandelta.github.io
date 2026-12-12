@@ -15,16 +15,16 @@
 
 <body>
 	<nav class="navbar">
-		<button id="testButton">Test</button>
+		<button id="chineseButton">中文</button>
 	</nav>
 
 	<script>
 		// 按钮获取
-		let testButton = document.getElementById("testButton")
+		let chineseButton = document.getElementById("chineseButton")
 
 		// 监听
-		testButton.addEventListener("click", () => {
-			alert("Test Message")
+		chineseButton.addEventListener("click", () => {
+			window.location.href = "/zh/menu"
 		})
 	</script>
 </body>

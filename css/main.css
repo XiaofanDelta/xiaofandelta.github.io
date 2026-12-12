@@ -34,6 +34,10 @@ button:active {
 	background-color: #9B6C6D;
 	padding: 12px 20px;
 	border-bottom: 1px solid #7E5759;
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
 }
 
 .navbar button {
