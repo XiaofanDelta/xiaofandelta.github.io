@@ -16,7 +16,7 @@
 
 <body>
 	<nav class="navbar">
-		<button id="englishButton">English</button>
+		<button id="chineseButton">中文</button>
 		<button id="aboutButton">About</button>
 		<button id="menuButton">Menu</button>
 		<a class="icon-btn" href="https://github.com/XiaofanDelta" target="_blank" rel="noopener noreferrer"
@@ -56,7 +56,7 @@
 				<li><a href="https://github.com/XiaofanDelta/CreateMoreChunk/issues" target="_blank"
 						rel="noopener noreferrer">GitHub Issues</a> is recommended — it keeps reports easy to track
 					and follow up on</li>
-				<li>You can also leave a comment under related videos on my <a href="https://space.bilibili.com/"
+				<li>You can also leave a comment under related videos on my <a href="https://space.bilibili.com/3493113756649612"
 						target="_blank" rel="noopener noreferrer">Bilibili
 						page</a>, or join the group chat to talk</li>
 			</ul>
@@ -115,13 +115,13 @@
 
 	<script>
 		let menuButton = document.getElementById("menuButton")
-		let englishButton = document.getElementById("englishButton")
+		let chineseButton = document.getElementById("chineseButton")
 		let aboutButton = document.getElementById("aboutButton")
 
 		menuButton.addEventListener("click", () => {
 			window.location.href = "/en/menu"
 		})
-		englishButton.addEventListener("click", () => {
+		chineseButton.addEventListener("click", () => {
 			localStorage.setItem("lang", "zh")
 			window.location.href = "/zh/projects/cmc"
 		})

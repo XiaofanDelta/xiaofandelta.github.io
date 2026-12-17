@@ -16,7 +16,7 @@
 
 <body>
 	<nav class="navbar">
-		<button id="englishButton">English</button>
+		<button id="chineseButton">中文</button>
 		<button id="menuButton">Menu</button>
 		<a class="icon-btn" href="https://github.com/XiaofanDelta" target="_blank" rel="noopener noreferrer"
 			title="GitHub">
@@ -72,10 +72,10 @@
 	<img src="/assets/images/by_delta.png" alt="Delta" class="corner-img">
 
 	<script>
-		let englishButton = document.getElementById("englishButton")
+		let chineseButton = document.getElementById("chineseButton")
 		let menuButton = document.getElementById("menuButton")
 
-		englishButton.addEventListener("click", () => {
+		chineseButton.addEventListener("click", () => {
 			localStorage.setItem("lang", "zh")
 			window.location.href = "/zh/about"
 		})
