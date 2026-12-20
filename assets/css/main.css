@@ -208,6 +208,11 @@ button:active {
 	display: block;
 }
 
+.card-cover--light {
+	background-color: #F9F0F0;
+	object-fit: contain;
+}
+
 .project-card:hover .card-cover {
 	transform: scale(1.03);
 	transition: transform 0.3s ease;
