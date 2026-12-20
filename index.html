@@ -4,7 +4,7 @@
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<meta name="description" content="Redirecting to the menu... 正在跳转至菜单页...">
+	<meta name="description" content="Redirecting to the menu...&#10;正在跳转至菜单页...">
 	<meta name="author" content="XiaofanDelta">
 	<meta name="theme-color" content="#1B1919">
 
@@ -15,38 +15,18 @@
 </head>
 
 <body>
-	<p>Redirecting to the menu... 正在跳转至菜单页...</p>
+	<p>Redirecting to the menu...</p>
+	<p>正在跳转至菜单页...</p>
 	<noscript>
-		<p>自动跳转已禁用，请手动选择语言：</p>
+		<p>自动跳转已禁用, 请手动选择语言:</p>
+		<p>Automatic redirect is disabled. Please select a language manually:</p>
 		<p>
-			<a href="/zh/menu">中文菜单</a> ·
-			<a href="/en/menu">English menu</a>
+			<a href="/zh/menu">D-菜单(中文)</a> ·
+			<a href="/en/menu">D-Menu(English)</a>
 		</p>
 	</noscript>
 
-	<script>
-		;(() => {
-			// 选择函数
-			const langChoose = (value) => value?.toLowerCase()?.startsWith("zh") ? "zh" : "en"
-
-			// 读取上次手动选择的语言；隐私模式等场景下 localStorage 可能不可用
-			let savedLang = null
-			try {
-				savedLang = localStorage.getItem("lang")
-			} catch (error) {
-				// 忽略异常，回退到浏览器语言
-			}
-
-			// 检测浏览器语言
-			const browserLang = (navigator.languages && navigator.languages[0]) || navigator.language || "en"
-
-			// 最终语言
-			const lang = langChoose(savedLang || browserLang)
-
-			// 跳转到对应语言的菜单页（相对站点根路径，本地预览与部署后都可用）
-			window.location.replace(`/${lang}/menu`)
-		})()
-	</script>
+	<script src="/assets/js/lang-redirect.js"></script>
 </body>
 
 </html>
