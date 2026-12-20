@@ -4,7 +4,7 @@
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<meta name="description" content="DTale - A Java project">
+	<meta name="description" content="DTale - A mini-game collection written in pure Java">
 	<meta name="author" content="XiaofanDelta">
 	<meta name="theme-color" content="#1B1919">
 
@@ -27,12 +27,12 @@
 
 	<main class="content">
 		<h1>DTale</h1>
-		<p class="project-desc">A small game written in Java</p>
+		<p class="project-desc">A mini-game collection written in pure Java</p>
 
 		<section class="project-section">
 			<h2>Introduction</h2>
-			<p>DTale is a Java small game built on JDK 25 and Swing/AWT, using Maven for building. Logic is separated
-				from the UI, and no third-party game engine is used.</p>
+			<p>DTale is a pure Java mini-game collection built on JDK 25 and Swing/AWT, using Maven for building.
+				Logic is separated from the UI, and no third-party game engine is used.</p>
 			<p>Currently implemented infrastructure includes the startup flow (splash screen to main menu), themes and
 				pixel fonts, a general image widget, multi-language support, configuration, JSON and log files. There is
 				no official game yet; the "Start Game" button in the main menu currently only logs a message.</p>
@@ -56,12 +56,15 @@
 		<section class="project-section">
 			<h2>Build &amp; Run</h2>
 			<ul>
-				<li>Build: <code>./mvnw -B package</code>, output is located in <code>target/</code></li>
+				<li>Build: <code>./mvnw -B package</code>, output is located in <code>target/</code> (produces both
+					<code>dtale-Unreleased.jar</code> and the fat jar with all dependencies)</li>
 				<li>Run: <code>java -jar target/dtale-Unreleased-jar-with-dependencies.jar</code> (fat jar with all
 					dependencies)</li>
-				<li>Debug mode: append the <code>--debug</code> argument to output DEBUG logs</li>
-				<li>Specify language: append <code>--lang en_us</code> (or <code>zh_cn</code>, <code>auto</code>), which
-					takes priority over the configuration file; <code>auto</code> follows the system language</li>
+				<li>Debug mode: append the <code>--debug</code> argument, or enable <code>debug.enabled</code> in the
+					configuration, to output DEBUG logs</li>
+				<li>Specify language: append <code>--lang en_us</code> or <code>--lang=en_us</code> (also
+					<code>zh_cn</code>, <code>auto</code>), which takes priority over the configuration file;
+					<code>auto</code> follows the system language</li>
 			</ul>
 		</section>
 
@@ -71,6 +74,7 @@
 				<li>Java 100% (Swing / AWT, built with Maven)</li>
 				<li>Gson 2.11.0: parsing JSON configuration and language files</li>
 				<li>JUnit Jupiter 5.11.4: unit testing (test scope)</li>
+				<li>maven-surefire-plugin 3.5.2: running JUnit tests</li>
 				<li>maven-assembly-plugin 3.7.1: packaging the executable jar with dependencies</li>
 			</ul>
 		</section>
@@ -79,7 +83,8 @@
 			<h2>Runtime Files</h2>
 			<ul>
 				<li><code>configs/dtale.json</code>: generated automatically on first launch; missing fields are filled
-					with defaults and written back, and a corrupted file is backed up as <code>.bak</code> and rebuilt
+					with defaults and written back, unknown fields are preserved, and a corrupted file is backed up as
+					<code>dtale.json.bak</code> and rebuilt
 				</li>
 				<li><code>logs/dtale.log</code>: writing and clearing on startup are controlled by
 					<code>init.enable_log</code> / <code>init.clear_log</code>
@@ -98,6 +103,8 @@
 						rel="noopener noreferrer">Contributing Guide - CONTRIBUTING.md</a></li>
 				<li><a href="https://github.com/XiaofanDelta/DTale/blob/main/UpdateLogs.md" target="_blank"
 						rel="noopener noreferrer">Changelog - UpdateLogs.md</a></li>
+				<li><a href="https://github.com/XiaofanDelta/DTale/blob/main/docs/Project-Status-Tables.md" target="_blank"
+						rel="noopener noreferrer">Project Status - Project-Status-Tables.md</a></li>
 			</ul>
 			<p>License: GNU LGPLv3</p>
 		</section>

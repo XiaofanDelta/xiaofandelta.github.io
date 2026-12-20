@@ -40,7 +40,8 @@
 		<section class="project-section">
 			<h2>版本信息</h2>
 			<ul>
-				<li>Forge <code>1.20.1-47.4.0</code></li>
+				<li>整合包版本: <code>Alpha 1.6.0</code></li>
+				<li>Minecraft <code>1.20.1</code> · Forge <code>47.4.10</code></li>
 				<li>以 Create 系列模组为核心, 搭配 KubeJS 做脚本扩展</li>
 			</ul>
 		</section>
@@ -49,7 +50,7 @@
 			<h2>问题反馈</h2>
 			<p>遇到 BUG 请务必告诉我们——整合包还在 Alpha 阶段, 你的反馈就是它变好的方式. </p>
 			<ul>
-				<li>推荐走 <a href="https://github.com/XiaofanDelta/CreateMoreChunk/issues" target="_blank"
+				<li>推荐走 <a href="https://github.com/XiaofanDelta/CreateMoreChunks/issues" target="_blank"
 						rel="noopener noreferrer">GitHub Issues</a>, 方便追踪处理进度</li>
 				<li>也可以在我的 <a href="https://space.bilibili.com/3493113756649612" target="_blank" rel="noopener noreferrer">Bilibili
 						主页</a>相关视频评论区留言, 或加入群聊交流</li>
@@ -62,7 +63,7 @@
 			<ul>
 				<li><code>config/</code>、<code>defaultconfigs/</code>: 模组配置</li>
 				<li><code>hotai/</code>: 热更新相关</li>
-				<li><code>kubejs/</code>: 脚本内容, 含 client / config / data / server / startup / assets 六个子目录</li>
+				<li><code>kubejs/</code>: 脚本内容, 随包发布 assets / client_scripts / config / data / server_scripts / startup_scripts 六个子目录</li>
 				<li><code>ldlib/</code>、<code>mods/</code>、<code>resourcepacks/</code>、<code>schematics/</code>: 依赖库、模组、资源包与投影</li>
 				<li><code>icon.png</code> 及五份配套文档</li>
 			</ul>
@@ -72,27 +73,29 @@
 			<h2>开发工作区</h2>
 			<p>以下内容不随整合包发布, 仅供参与开发的合作者参考: </p>
 			<ul>
-				<li><code>docs/</code>: 设计文档, 新人建议按 Worldview 至 Gameflow 再到其余按需的顺序阅读</li>
-				<li><code>export/</code>: 发布流程相关</li>
-				<li><code>icon/</code>、<code>images/</code>: 图标与素材源文件</li>
-				<li><code>todo/</code>: 待办事项追踪</li>
-				<li>工具脚本: <code>Convert.py</code> (哈希校验) 、<code>CheckVersion.py</code> (版本号核对) 、<code>CheckModsList.py</code> (模组清单补全) </li>
-				<li><code>ModsList.csv</code> 与更新黑名单</li>
+				<li><code>Developer/docs/</code>: 设计文档, 新人建议按 Worldview → Gameflow → 其余按需的顺序阅读</li>
+				<li><code>Developer/export/</code>: PCL2 导出配置与发布流程</li>
+				<li><code>Developer/icon/</code>、<code>Developer/images/</code>: 图标与素材源文件</li>
+				<li><code>Developer/assets/</code>: 未使用 / 测试素材与 Blockbench 工程文件</li>
+				<li><code>Developer/todo/</code>: 待办事项追踪</li>
+				<li>工具脚本 (<code>Developer/tools/</code>): <code>Convert.py</code> (哈希校验) 、<code>CheckVersion.py</code> (版本号核对) 、<code>CheckModsList.py</code> (模组清单校验 / 补全) </li>
+				<li><code>Developer/ModsList.csv</code> 与更新黑名单 <code>Developer/ModUpdateBlacklist.json5</code></li>
 			</ul>
+			<p>更详细的目录与工具说明见 <code>Developer/README.md</code>. </p>
 		</section>
 
 		<section class="project-section">
 			<h2>相关链接</h2>
 			<ul>
-				<li><a href="https://github.com/XiaofanDelta/CreateMoreChunk" target="_blank"
+				<li><a href="https://github.com/XiaofanDelta/CreateMoreChunks" target="_blank"
 						rel="noopener noreferrer">GitHub 仓库</a></li>
-				<li><a href="https://github.com/XiaofanDelta/CreateMoreChunk/issues" target="_blank"
+				<li><a href="https://github.com/XiaofanDelta/CreateMoreChunks/issues" target="_blank"
 						rel="noopener noreferrer">问题反馈 - Issues</a></li>
-				<li><a href="https://github.com/XiaofanDelta/CreateMoreChunk/blob/main/UpdateLogs.md" target="_blank"
+				<li><a href="https://github.com/XiaofanDelta/CreateMoreChunks/blob/main/UpdateLogs.md" target="_blank"
 						rel="noopener noreferrer">更新日志 - UpdateLogs.md</a></li>
-				<li><a href="https://github.com/XiaofanDelta/CreateMoreChunk/blob/main/CONTRIBUTING.md" target="_blank"
+				<li><a href="https://github.com/XiaofanDelta/CreateMoreChunks/blob/main/CONTRIBUTING.md" target="_blank"
 						rel="noopener noreferrer">协作规范 - CONTRIBUTING.md</a></li>
-				<li><a href="https://github.com/XiaofanDelta/CreateMoreChunk/blob/main/License.md" target="_blank"
+				<li><a href="https://github.com/XiaofanDelta/CreateMoreChunks/blob/main/License.md" target="_blank"
 						rel="noopener noreferrer">许可证 - License.md</a></li>
 			</ul>
 			<p>想参与开发的话, 先看看协作规范, 欢迎一起把 CMC 做得更好. </p>

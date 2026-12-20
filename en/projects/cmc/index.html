@@ -43,7 +43,8 @@
 		<section class="project-section">
 			<h2>Version Information</h2>
 			<ul>
-				<li>Forge <code>1.20.1-47.4.0</code></li>
+				<li>Modpack version: <code>Alpha 1.6.0</code></li>
+				<li>Minecraft <code>1.20.1</code> · Forge <code>47.4.10</code></li>
 				<li>Built around the Create mod family, with KubeJS for scripting extensions</li>
 			</ul>
 		</section>
@@ -53,7 +54,7 @@
 			<p>Run into a bug? Please let us know — the modpack is still in Alpha, and your reports are exactly how
 				it gets better.</p>
 			<ul>
-				<li><a href="https://github.com/XiaofanDelta/CreateMoreChunk/issues" target="_blank"
+				<li><a href="https://github.com/XiaofanDelta/CreateMoreChunks/issues" target="_blank"
 						rel="noopener noreferrer">GitHub Issues</a> is recommended — it keeps reports easy to track
 					and follow up on</li>
 				<li>You can also leave a comment under related videos on my <a href="https://space.bilibili.com/3493113756649612"
@@ -69,8 +70,8 @@
 			<ul>
 				<li><code>config/</code>, <code>defaultconfigs/</code>: mod configurations</li>
 				<li><code>hotai/</code>: hot-update related files</li>
-				<li><code>kubejs/</code>: script content, with six subdirectories — client / config / data / server
-					/ startup / assets</li>
+				<li><code>kubejs/</code>: script content, shipped with six subdirectories — assets / client_scripts /
+					config / data / server_scripts / startup_scripts</li>
 				<li><code>ldlib/</code>, <code>mods/</code>, <code>resourcepacks/</code>, <code>schematics/</code>:
 					dependency library, mods, resource packs and schematics</li>
 				<li><code>icon.png</code> and five companion documents</li>
@@ -81,29 +82,33 @@
 			<h2>Development Workspace</h2>
 			<p>The following is not shipped with the modpack — it is here for collaborators working on development:</p>
 			<ul>
-				<li><code>docs/</code>: design documents — if you are new, start with Worldview, then Gameflow, then
-					the rest as needed</li>
-				<li><code>export/</code>: release process related files</li>
-				<li><code>icon/</code>, <code>images/</code>: icon and art source files</li>
-				<li><code>todo/</code>: to-do tracking</li>
-				<li>Tool scripts: <code>Convert.py</code> (hash verification), <code>CheckVersion.py</code> (version
-					number checks), <code>CheckModsList.py</code> (mod list completion)</li>
-				<li><code>ModsList.csv</code> and the update blacklist</li>
+				<li><code>Developer/docs/</code>: design documents — if you are new, start with Worldview, then
+					Gameflow, then the rest as needed</li>
+				<li><code>Developer/export/</code>: PCL2 export configuration and release process</li>
+				<li><code>Developer/icon/</code>, <code>Developer/images/</code>: icon and art source files</li>
+				<li><code>Developer/assets/</code>: unused / test assets and Blockbench project files</li>
+				<li><code>Developer/todo/</code>: to-do tracking</li>
+				<li>Tool scripts (<code>Developer/tools/</code>): <code>Convert.py</code> (hash verification),
+					<code>CheckVersion.py</code> (version number checks), <code>CheckModsList.py</code> (mod list
+					validation / completion)</li>
+				<li><code>Developer/ModsList.csv</code> and the update blacklist
+					<code>Developer/ModUpdateBlacklist.json5</code></li>
 			</ul>
+			<p>See <code>Developer/README.md</code> for the full directory and tool guide.</p>
 		</section>
 
 		<section class="project-section">
 			<h2>Related Links</h2>
 			<ul>
-				<li><a href="https://github.com/XiaofanDelta/CreateMoreChunk" target="_blank"
+				<li><a href="https://github.com/XiaofanDelta/CreateMoreChunks" target="_blank"
 						rel="noopener noreferrer">GitHub repository</a></li>
-				<li><a href="https://github.com/XiaofanDelta/CreateMoreChunk/issues" target="_blank"
+				<li><a href="https://github.com/XiaofanDelta/CreateMoreChunks/issues" target="_blank"
 						rel="noopener noreferrer">Bug reports - Issues</a></li>
-				<li><a href="https://github.com/XiaofanDelta/CreateMoreChunk/blob/main/UpdateLogs.md" target="_blank"
+				<li><a href="https://github.com/XiaofanDelta/CreateMoreChunks/blob/main/UpdateLogs.md" target="_blank"
 						rel="noopener noreferrer">Changelog - UpdateLogs.md</a></li>
-				<li><a href="https://github.com/XiaofanDelta/CreateMoreChunk/blob/main/CONTRIBUTING.md" target="_blank"
+				<li><a href="https://github.com/XiaofanDelta/CreateMoreChunks/blob/main/CONTRIBUTING.md" target="_blank"
 						rel="noopener noreferrer">Contributing guide - CONTRIBUTING.md</a></li>
-				<li><a href="https://github.com/XiaofanDelta/CreateMoreChunk/blob/main/License.md" target="_blank"
+				<li><a href="https://github.com/XiaofanDelta/CreateMoreChunks/blob/main/License.md" target="_blank"
 						rel="noopener noreferrer">License - License.md</a></li>
 			</ul>
 			<p>Want to help out? Take a look at the contributing guide first — you are welcome to join in and make
