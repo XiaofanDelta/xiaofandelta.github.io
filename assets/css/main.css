@@ -1,3 +1,11 @@
+*, *::before, *::after {
+	box-sizing: border-box;
+}
+
+html {
+	scroll-padding-top: 80px;
+}
+
 body {
 	background-color: #1B1919;
 	color: #F9F0F0;
@@ -8,7 +16,7 @@ body {
 
 .content {
 	max-width: 800px;
-	margin: 40px auto;
+	margin: 60px auto 40px;
 	padding: 0 20px;
 	line-height: 1.8;
 }
@@ -44,10 +52,12 @@ button:active {
 	position: fixed;
 	top: 0;
 	left: 0;
-	width: 100%;
+	right: 0;
+	z-index: 10;
 }
 
-.navbar button {
+.navbar .nav-btn {
+	display: inline-block;
 	background-color: #594142;
 	color: #EAD7D8;
 	border: 1px solid #352728;
@@ -56,9 +66,10 @@ button:active {
 	font-size: 15px;
 	cursor: pointer;
 	transition: background-color 0.2s;
+	text-decoration: none;
 }
 
-.navbar button:hover {
+.navbar .nav-btn:hover {
 	background-color: #886466;
 }
 
@@ -149,7 +160,8 @@ button:active {
 
 .project-card {
 	display: block;
-	width: 280px;
+	width: 322px;
+	max-width: 100%;
 	background: #362E2E;
 	border: 1px solid #4F4445;
 	border-radius: 12px;
@@ -199,4 +211,16 @@ button:active {
 .project-card:hover .card-cover {
 	transform: scale(1.03);
 	transition: transform 0.3s ease;
+}
+
+@media (max-width: 600px) {
+	.card-grid {
+		padding: 0;
+	}
+
+	.corner-img {
+		width: 96px;
+		right: 12px;
+		bottom: 12px;
+	}
 }

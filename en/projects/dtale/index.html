@@ -16,9 +16,9 @@
 
 <body>
 	<nav class="navbar">
-		<button id="chineseButton">中文</button>
-		<button id="menuButton">Menu</button>
-		<button id="aboutButton">About</button>
+		<a class="nav-btn" href="/zh/projects/dtale" data-set-lang="zh">中文</a>
+		<a class="nav-btn" href="/en/menu">Menu</a>
+		<a class="nav-btn" href="/en/about">About</a>
 		<a class="icon-btn" href="https://github.com/XiaofanDelta" target="_blank" rel="noopener noreferrer"
 			title="GitHub">
 			<img src="https://skillicons.dev/icons?i=github&theme=dark" alt="GitHub">
@@ -105,22 +105,7 @@
 
 	<img src="/assets/images/by_delta.png" alt="Delta" class="corner-img">
 
-	<script>
-		let menuButton = document.getElementById("menuButton")
-		let chineseButton = document.getElementById("chineseButton")
-		let aboutButton = document.getElementById("aboutButton")
-
-		menuButton.addEventListener("click", () => {
-			window.location.href = "/en/menu"
-		})
-		chineseButton.addEventListener("click", () => {
-			localStorage.setItem("lang", "zh")
-			window.location.href = "/zh/projects/dtale"
-		})
-		aboutButton.addEventListener("click", () => {
-			window.location.href = "/en/about"
-		})
-	</script>
+	<script src="/assets/js/lang-set.js"></script>
 </body>
 
 </html>
