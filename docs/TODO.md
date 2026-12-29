@@ -13,5 +13,4 @@
 
 ## 清理
 
-- [ ] 删除 `index.html` 的 `<noscript>` 中多余的空 `<p></p>`。
 - [ ] 给 `zh/about/index.html` 补回文件末尾换行。

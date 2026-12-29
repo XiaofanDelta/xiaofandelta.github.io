@@ -21,6 +21,10 @@ body {
 	line-height: 1.8;
 }
 
+.noscript-message {
+	margin-top: 2.8em;
+}
+
 button {
 	background-color: #594142;
 	color: #EAD7D8;
