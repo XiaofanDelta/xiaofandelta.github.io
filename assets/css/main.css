@@ -240,16 +240,18 @@ body {
 
 
 /* 响应式 */
-@media (max-width: 600px) {
-	.card-grid {
-		padding: 0;
-	}
-
+@media (max-width: 1200px) {
 	.corner-img {
 		width: 64px;
 		right: 12px;
 		bottom: 12px;
 		image-rendering: pixelated;
+	}
+}
+
+@media (max-width: 600px) {
+	.card-grid {
+		padding: 0;
 	}
 }
 
