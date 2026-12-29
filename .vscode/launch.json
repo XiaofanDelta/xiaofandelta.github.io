@@ -1,0 +1,18 @@
+{
+    // 按下 F5 即可允许任务并打开集成浏览器
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "预览网站 (启动服务器并打开 VSCode 集成浏览器)",
+            "type": "node-terminal",
+            "request": "launch",
+            "command": "python -u -m http.server 8000 --bind 127.0.0.1",
+            "cwd": "${workspaceFolder}",
+            "serverReadyAction": {
+                "pattern": "Serving HTTP on .* port (\\d+)",
+                "uriFormat": "http://127.0.0.1:%s/",
+                "action": "openIntegratedBrowser"
+            }
+        }
+    ]
+}
