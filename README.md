@@ -7,7 +7,7 @@ XiaofanDelta 的个人主页, 一个手写的纯静态网站: 只使用原生 HT
 ## 功能
 
 - **自动入口**: 访问 `/` 时会优先读取 `localStorage` 中上次手动选择的语言, 否则根据浏览器语言跳到 `/zh/menu` 或 `/en/menu`; 禁用 JavaScript 时显示语言选择链接. 
-- **项目菜单**: 以卡片形式展示 DTale、Create: More Chunks (CMC)、LearningProject、OreUIPatcher、VoidThings, 包含封面、简介和技术标签. 
+- **项目菜单**: 以卡片形式展示 DTale、Create: More Chunks (CMC)、LearningProject、OreUI Patcher、Void Things, 包含封面、简介和技术标签. 
 - **项目详情**: 每个项目都有中英文详情页, 记录项目介绍、进度、构建方式、链接等信息. 
 - **关于页面**: 包含个人简介、正在做的项目、网站说明和联系方式. 
 - **中英文切换**: 导航栏的语言按钮会记住选择, 下次访问根路径时继续使用. 
@@ -23,8 +23,8 @@ XiaofanDelta 的个人主页, 一个手写的纯静态网站: 只使用原生 HT
 | `/zh/projects/dtale`、`/en/projects/dtale` | DTale 项目详情 |
 | `/zh/projects/cmc`、`/en/projects/cmc` | Create: More Chunks 项目详情 |
 | `/zh/projects/learning-project`、`/en/projects/learning-project` | LearningProject 项目详情 |
-| `/zh/projects/oreuipatcher`、`/en/projects/oreuipatcher` | OreUIPatcher 项目详情 |
-| `/zh/projects/voidthings`、`/en/projects/voidthings` | VoidThings 项目详情 |
+| `/zh/projects/oreui-patcher`、`/en/projects/oreui-patcher` | OreUI Patcher 项目详情 |
+| `/zh/projects/void-things`、`/en/projects/void-things` | Void Things 项目详情 |
 
 ## 目录结构
 
