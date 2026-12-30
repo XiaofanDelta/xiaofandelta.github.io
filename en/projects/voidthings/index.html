@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="VoidThings - a Minecraft 1.20.1 Forge narrative and exploration mod built around dimensional conflict, meta elements and puzzles">
+	<meta name="author" content="XiaofanDelta">
+	<meta name="theme-color" content="#1B1919">
+
+	<link rel="stylesheet" href="/assets/css/main.css">
+	<link rel="icon" type="image/png" href="/assets/images/favicon.png">
+
+	<title>VoidThings</title>
+</head>
+
+<body>
+	<nav class="navbar">
+		<a class="nav-btn" href="/zh/projects/voidthings" data-set-lang="zh">中文</a>
+		<a class="nav-btn" href="/en/menu">Menu</a>
+		<a class="nav-btn" href="/en/about">About</a>
+		<a class="icon-btn" href="https://github.com/XiaofanDelta" target="_blank" rel="noopener noreferrer"
+			title="GitHub">
+			<img src="/assets/images/icons/github.svg" alt="GitHub">
+		</a>
+	</nav>
+
+	<main class="content">
+		<h1>VoidThings</h1>
+		<p class="project-desc">A Minecraft narrative and exploration mod built around dimensional conflict, meta elements and puzzles</p>
+
+		<section class="project-section">
+			<h2>Introduction</h2>
+			<p>VoidThings (无物) is a Minecraft 1.20.1 Forge mod developed by Delta. It centers on dimensional conflict, meta elements and puzzles, with an emphasis on an eerie atmosphere and a sense of solitude, rather than traditional magic or technology mods.</p>
+			<p>In its setting, the world originally followed a stable set of laws, until a second set collided with them in a forgotten corner and left behind "Void": a substance between existence and non-existence. An unusual "Egg" serves as the anchor that begins the anomaly, and exploring around it gradually reveals what is wrong with the world. The mod is inspired by Deltarune and OneShot.</p>
+		</section>
+
+		<section class="project-section">
+			<h2>Setting &amp; Core Elements</h2>
+			<ul>
+				<li>Void: a substance between existence and non-existence, and the starting point of the mod's worldview.</li>
+				<li>The anomalous Egg: the anchor that begins the anomaly. Drop it into vanilla water and the water is contaminated into anomalous water with black-and-white glitch noise, while the Egg degrades into an ordinary egg.</li>
+				<li>Darkness Echo: a negative effect tied to the nightmare dimension that causes reduced movement speed and nausea, and clears automatically at daybreak in the overworld. It is implemented in v1.0.0.</li>
+				<li>De-rune Point (DP): a value that measures how deeply a player is eroded by the other world's laws. It is planned to interact with sleep and the nightmare dimension, and is still in development.</li>
+			</ul>
+		</section>
+
+		<section class="project-section">
+			<h2>Development Progress</h2>
+			<p>The current version is <code>1.0.0</code>. The foundation and some core systems are in place, while the full story, dimensions and gameplay are still under development:</p>
+			<ul>
+				<li>Basic items and blocks: Empty Ingot, Empty Nugget, Empty Plate, Empty Shard and other materials, plus blocks such as tree blocks, Bedstone, Bedstone Brick, Safety Glass and Void Bedrock</li>
+				<li>Anomalous water (<code>void_things:water</code>): fluid, liquid block and bucket, using static black-and-white glitch-noise textures</li>
+				<li>The Darkness Echo effect, and the contamination when an Egg is dropped into vanilla water</li>
+				<li>Registry layer moved to Registrate + Nebula Libs; data generation moved to Datagen, producing block states, models, loot tables and language files</li>
+				<li>Void Bedrock interaction changed to a data-driven world interaction recipe with JEI support, with the tool whitelist controlled by tags</li>
+				<li>Art assets ready: black and white ingots and blocks, darkening block textures, the Darkness Echo icon and anomalous water textures</li>
+				<li>Collaboration guide, changelog, modpack author guide and example datapack added</li>
+			</ul>
+			<p>Planned next are black/white conversion blocks, the De-rune Point (DP) system, dimensions and world content, machines and endgame content. See the repository's development TODO for the latest status.</p>
+		</section>
+
+		<section class="project-section">
+			<h2>Version Information</h2>
+			<ul>
+				<li>Mod version: <code>1.0.0</code> (mod ID <code>void_things</code>)</li>
+				<li>Minecraft <code>1.20.1</code> · Forge <code>47.4.10</code> · Java <code>17</code></li>
+				<li>Core dependencies: Nebula Libs <code>2.6.15</code>, Registrate <code>MC1.20-1.3.3</code></li>
+				<li>JEI integration version: <code>15.49.0.188</code></li>
+			</ul>
+		</section>
+
+		<section class="project-section">
+			<h2>Build &amp; Run</h2>
+			<ul>
+				<li>Build: <code>./gradlew build</code>; the artifacts are located in <code>build/libs/</code></li>
+				<li>Launch the client: <code>./gradlew runClient</code>; launch the server: <code>./gradlew runServer</code></li>
+				<li>Data generation: <code>./gradlew runData</code>, regenerating language files, models, loot tables and more</li>
+				<li>Development environment: ForgeGradle <code>6.0.24</code>; see the repository's collaboration guide for code style and contribution rules</li>
+			</ul>
+		</section>
+
+		<section class="project-section">
+			<h2>Project Links</h2>
+			<ul>
+				<li><a href="https://github.com/XiaofanDelta/VoidThings" target="_blank"
+						rel="noopener noreferrer">GitHub Repository</a></li>
+				<li><a href="https://github.com/XiaofanDelta/VoidThings/issues" target="_blank"
+						rel="noopener noreferrer">Bug Reports (Issues)</a></li>
+				<li><a href="https://github.com/XiaofanDelta/VoidThings/blob/main/UpdateLogs.md" target="_blank"
+						rel="noopener noreferrer">Changelog (UpdateLogs.md)</a></li>
+				<li><a href="https://github.com/XiaofanDelta/VoidThings/blob/main/CONTRIBUTING.md" target="_blank"
+						rel="noopener noreferrer">Contributing Guide (CONTRIBUTING.md)</a></li>
+				<li><a href="https://github.com/XiaofanDelta/VoidThings/blob/main/docs/modpack-guide/README.md" target="_blank"
+						rel="noopener noreferrer">Modpack Author Guide (modpack-guide)</a></li>
+			</ul>
+			<p>License: GNU LGPL v3</p>
+		</section>
+	</main>
+
+	<picture>
+		<source media="(max-width: 1200px)" srcset="/assets/images/by_delta_mini.png">
+		<img src="/assets/images/by_delta.png" alt="Delta" class="corner-img">
+	</picture>
+
+	<script src="/assets/js/lang-set.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="OreUIPatcher - a command-line tool for patching OreUI resources in older Minecraft Alpha, written in pure Java with zero third-party dependencies">
+	<meta name="author" content="XiaofanDelta">
+	<meta name="theme-color" content="#1B1919">
+
+	<link rel="stylesheet" href="/assets/css/main.css">
+	<link rel="icon" type="image/png" href="/assets/images/favicon.png">
+
+	<title>OreUIPatcher</title>
+</head>
+
+<body>
+	<nav class="navbar">
+		<a class="nav-btn" href="/zh/projects/oreuipatcher" data-set-lang="zh">中文</a>
+		<a class="nav-btn" href="/en/menu">Menu</a>
+		<a class="nav-btn" href="/en/about">About</a>
+		<a class="icon-btn" href="https://github.com/XiaofanDelta" target="_blank" rel="noopener noreferrer"
+			title="GitHub">
+			<img src="/assets/images/icons/github.svg" alt="GitHub">
+		</a>
+	</nav>
+
+	<main class="content">
+		<h1>OreUIPatcher</h1>
+		<p class="project-desc">A command-line tool for patching OreUI resources in older Minecraft Alpha</p>
+
+		<section class="project-section">
+			<h2>Introduction</h2>
+			<p>OreUIPatcher is a command-line patching tool for older Minecraft Alpha versions. It validates the target version, loads textures and OreUI resources from an external folder you specify, replaces or appends them in the version JAR, and writes a compatible configuration for versions launched with PCL.</p>
+			<p>Written in pure Java with zero third-party dependencies, it does not bundle any OreUI or Minecraft resources. Launching it without arguments opens an interactive wizard that accepts folders or JARs dragged into the terminal. It backs up the original before the first change, re-validates the result on success, and switches its interface automatically between Chinese and English. The current version is <code>v1.0.1</code>.</p>
+		</section>
+
+		<section class="project-section">
+			<h2>Features</h2>
+			<ul>
+				<li>Validates whether the input is a legitimate Minecraft Alpha JAR or version directory</li>
+				<li>Recursively loads allowed resources from the external texture folder: existing entries are replaced in place and new entries are appended to the JAR</li>
+				<li>Removes old signature files (<code>.SF</code>, <code>.RSA</code>, <code>.DSA</code>) from the JAR so the modified file is not treated as still signed</li>
+				<li>Creates <code>&lt;jar name&gt;.bak</code> before the first change; an existing valid backup is never overwritten</li>
+				<li>Creates or updates <code>PCL/Setup.ini</code> in the version directory so that <code>VersionAdvanceAssetsV2:True</code> is set, leaving other configuration lines untouched</li>
+				<li>Locks the target JAR during concurrent runs so two patch processes cannot overwrite each other's results</li>
+				<li>Re-validates the patched output: every entry is readable, CRCs are correct, and the Alpha version title constant is still present</li>
+			</ul>
+		</section>
+
+		<section class="project-section">
+			<h2>Requirements</h2>
+			<ul>
+				<li>JRE 8 to run / JDK 8 to build (JDK 8 is recommended for running; newer versions are not a target environment)</li>
+				<li>Only Windows compatibility is considered for now; Linux, macOS and other systems will be supported later</li>
+				<li>The target must have a complete Minecraft Alpha version directory structure</li>
+			</ul>
+		</section>
+
+		<section class="project-section">
+			<h2>Usage</h2>
+			<p>Launching without arguments opens the interactive wizard: enter or drag in a Minecraft version JAR / version directory, then the external resource folder. Nothing is changed until you confirm. Enter <code>Q</code> at a path prompt to quit.</p>
+			<p>The full release zip includes ready-made <code>OreUIPatcher.bat</code> and <code>OreUIPatcher.ps1</code> launchers, which call the <code>OreUIPatcher.jar</code> in the same directory and forward all arguments. You can also use command-line options directly:</p>
+			<ul>
+				<li><code>java -jar OreUIPatcher.jar --help</code>: show version information and help</li>
+				<li><code>java -jar OreUIPatcher.jar --version</code>: show the version</li>
+				<li><code>java -jar OreUIPatcher.jar -lang zh_cn</code>: specify the interface language</li>
+				<li><code>java -jar OreUIPatcher.jar --debug-log</code>: write step-by-step debug logs to standard error</li>
+			</ul>
+		</section>
+
+		<section class="project-section">
+			<h2>Input &amp; Resource Requirements</h2>
+			<ul>
+				<li>Targets are limited to Minecraft Alpha JARs or valid version directories; Beta, release versions and standalone JARs are all rejected</li>
+				<li>Relative paths in the resource folder become entries in the JAR; only allowed image, text / config, font and audio extensions are loaded</li>
+				<li>Hidden files, backup / temporary files, symbolic links, and top-level <code>*.txt</code>, <code>*.json</code> and <code>*.mcmeta</code> files in the resource folder are ignored</li>
+				<li>A single resource file may be at most 16 MB, and all loaded content at most 64 MB</li>
+			</ul>
+		</section>
+
+		<section class="project-section">
+			<h2>Build &amp; Run</h2>
+			<ul>
+				<li>Run a built JAR: <code>java -Dfile.encoding=UTF-8 -jar OreUIPatcher.jar</code>. The artifact is located at <code>dist\OreUIPatcher\OreUIPatcher.jar</code> and is also available from GitHub Releases</li>
+				<li>Build it yourself: run <code>.\build.ps1</code> from the repository root; the script compiles the sources with JDK 8 and produces a runnable JAR</li>
+				<li>Package a release zip: run <code>.\pack.ps1</code>; it builds the JAR first, then bundles it with the instructions and launchers into <code>dist\OreUIPatcher-&lt;version&gt;.zip</code></li>
+				<li>Run from source: compile the sources under <code>src</code> with JDK 8, then run the main class <code>delta.xiaofan.oreuipatcher.OreUIPatcher</code></li>
+			</ul>
+		</section>
+
+		<section class="project-section">
+			<h2>Current Limitations</h2>
+			<ul>
+				<li>Minecraft Alpha only; Beta, release versions and standalone JARs are not supported</li>
+				<li>Resources come only from an external texture folder; no OreUI or Minecraft assets are bundled, and patch resources are maintained and distributed separately by the OreUI project</li>
+				<li>No installer or GUI yet (a Swing GUI is planned for v2.0)</li>
+				<li>Patched Minecraft JARs are for local personal use only; do not redistribute modified JARs, or textures, fonts, audio and other resources you have no right to redistribute</li>
+			</ul>
+		</section>
+
+		<section class="project-section">
+			<h2>Project Links</h2>
+			<ul>
+				<li><a href="https://github.com/XiaofanDelta/OreUIPatcher" target="_blank"
+						rel="noopener noreferrer">GitHub Repository</a></li>
+				<li><a href="https://github.com/XiaofanDelta/OreUIPatcher/issues" target="_blank"
+						rel="noopener noreferrer">Bug Reports (Issues)</a></li>
+				<li><a href="https://github.com/XiaofanDelta/OreUIPatcher/releases" target="_blank"
+						rel="noopener noreferrer">Releases</a></li>
+			</ul>
+			<p>License: GNU AGPL v3.0</p>
+		</section>
+	</main>
+
+	<picture>
+		<source media="(max-width: 1200px)" srcset="/assets/images/by_delta_mini.png">
+		<img src="/assets/images/by_delta.png" alt="Delta" class="corner-img">
+	</picture>
+
+	<script src="/assets/js/lang-set.js"></script>
+</body>
+
+</html>

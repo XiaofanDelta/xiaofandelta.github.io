@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="OreUIPatcher - 面向旧版 Minecraft Alpha 的 OreUI 资源补丁命令行工具, 纯 Java、零第三方依赖">
+	<meta name="author" content="XiaofanDelta">
+	<meta name="theme-color" content="#1B1919">
+
+	<link rel="stylesheet" href="/assets/css/main.css">
+	<link rel="icon" type="image/png" href="/assets/images/favicon.png">
+
+	<title>OreUIPatcher</title>
+</head>
+
+<body>
+	<nav class="navbar">
+		<a class="nav-btn" href="/en/projects/oreuipatcher" data-set-lang="en">English</a>
+		<a class="nav-btn" href="/zh/menu">菜单</a>
+		<a class="nav-btn" href="/zh/about">关于</a>
+		<a class="icon-btn" href="https://github.com/XiaofanDelta" target="_blank" rel="noopener noreferrer"
+			title="GitHub">
+			<img src="/assets/images/icons/github.svg" alt="GitHub">
+		</a>
+	</nav>
+
+	<main class="content">
+		<h1>OreUIPatcher</h1>
+		<p class="project-desc">面向旧版 Minecraft Alpha 的 OreUI 资源补丁命令行工具</p>
+
+		<section class="project-section">
+			<h2>项目介绍</h2>
+			<p>OreUIPatcher 是一个面向旧版 Minecraft Alpha 的命令行补丁工具. 它会校验目标版本, 从你指定的外部文件夹加载材质与 OreUI 资源, 替换或追加到版本 JAR 中, 并为使用 PCL 启动器的版本写入兼容配置. </p>
+			<p>工具使用纯 Java 编写, 零第三方依赖, 不内置任何 OreUI 或 Minecraft 资源. 不带参数启动会进入交互式向导, 支持直接把文件夹或 JAR 拖进终端; 首次修改前会自动备份, 成功后仍会复验产物; 界面支持中文 / English 自动切换. 当前版本为 <code>v1.0.1</code>. </p>
+		</section>
+
+		<section class="project-section">
+			<h2>功能概览</h2>
+			<ul>
+				<li>校验输入是否为合法的 Minecraft Alpha JAR 或版本目录</li>
+				<li>从外部材质文件夹递归加载允许的资源: 已有条目原位替换, 新条目追加到 JAR 末尾</li>
+				<li>移除 JAR 中旧的签名文件 (<code>.SF</code>、<code>.RSA</code>、<code>.DSA</code>), 避免修改后仍被当作已签名 JAR</li>
+				<li>首次修改前生成 <code>&lt;jar 文件名&gt;.bak</code>, 已存在的有效备份不会被覆盖</li>
+				<li>自动创建或更新版本目录下的 <code>PCL/Setup.ini</code>, 确保 <code>VersionAdvanceAssetsV2:True</code>, 其它配置行原样保留</li>
+				<li>并发运行时按目标 JAR 加锁, 避免两个补丁进程互相覆盖结果</li>
+				<li>修补后的产物会再次检查: 所有条目可完整读取、CRC 正确, 且仍包含 Alpha 版本标题常量</li>
+			</ul>
+		</section>
+
+		<section class="project-section">
+			<h2>环境要求</h2>
+			<ul>
+				<li>JRE 8 运行 / JDK 8 构建 (建议使用 JDK 8 运行, 更高版本未作为目标环境) </li>
+				<li>当前仅考虑 Windows 系统兼容性, Linux、macOS 等其它系统将在后期再完善</li>
+				<li>目标版本需要具备完整的 Minecraft Alpha 版本目录结构</li>
+			</ul>
+		</section>
+
+		<section class="project-section">
+			<h2>使用方法</h2>
+			<p>不带参数启动会进入交互式向导: 依次输入或拖入 Minecraft 版本 JAR / 版本目录与存放补丁资源的外部文件夹, 确认后才会开始修改, 确认前不会改动任何文件. 在路径输入阶段输入 <code>Q</code> 可退出. </p>
+			<p>完整发布包附带 <code>OreUIPatcher.bat</code> 与 <code>OreUIPatcher.ps1</code> 便捷启动器, 会自动调用同目录下的 <code>OreUIPatcher.jar</code> 并转发参数. 也可以直接使用命令行参数:</p>
+			<ul>
+				<li><code>java -jar OreUIPatcher.jar --help</code>: 查看版本信息与帮助</li>
+				<li><code>java -jar OreUIPatcher.jar --version</code>: 查看版本</li>
+				<li><code>java -jar OreUIPatcher.jar -lang zh_cn</code>: 指定界面语言</li>
+				<li><code>java -jar OreUIPatcher.jar --debug-log</code>: 向标准错误输出逐步调试日志</li>
+			</ul>
+		</section>
+
+		<section class="project-section">
+			<h2>输入与资源要求</h2>
+			<ul>
+				<li>目标只支持 Minecraft Alpha JAR 或合法版本目录; Beta、正式版与独立 JAR 都会被拒绝</li>
+				<li>资源文件夹中的相对路径就是写入 JAR 的条目路径; 只加载允许的图片、文本 / 配置、字体和音频扩展名</li>
+				<li>隐藏文件、备份 / 临时文件、符号链接, 以及资源文件夹顶层的 <code>*.txt</code>、<code>*.json</code>、<code>*.mcmeta</code> 会被忽略</li>
+				<li>单个资源文件最大 16 MB, 全部加载内容最大 64 MB</li>
+			</ul>
+		</section>
+
+		<section class="project-section">
+			<h2>构建与运行</h2>
+			<ul>
+				<li>运行成品 JAR: <code>java -Dfile.encoding=UTF-8 -jar OreUIPatcher.jar</code>, 成品位于 <code>dist\OreUIPatcher\OreUIPatcher.jar</code>, 也可从 GitHub Releases 下载</li>
+				<li>自行构建: 在项目根目录执行 <code>.\build.ps1</code>, 脚本会使用 JDK 8 编译源码并生成可运行 JAR</li>
+				<li>打包发布 zip: 执行 <code>.\pack.ps1</code>, 会先生成 JAR, 再连同说明与启动器打包到 <code>dist\OreUIPatcher-&lt;版本&gt;.zip</code></li>
+				<li>从源码运行: 用 JDK 8 编译 <code>src</code> 下的源码, 再运行主类 <code>delta.xiaofan.oreuipatcher.OreUIPatcher</code></li>
+			</ul>
+		</section>
+
+		<section class="project-section">
+			<h2>当前限制</h2>
+			<ul>
+				<li>只支持 Minecraft Alpha; 不支持 Beta、正式版和独立 JAR</li>
+				<li>只从外部材质文件夹加载资源, 不内置 OreUI 或 Minecraft 材质; 补丁资源由 OreUI 项目单独维护和分发</li>
+				<li>目前没有安装程序或图形界面 (Swing 图形界面计划在 v2.0 提供) </li>
+				<li>修改后的 Minecraft JAR 仅适合本地个人使用; 请勿分发修改后的 JAR, 也不要分发你无权再分发的材质、字体、音频等资源</li>
+			</ul>
+		</section>
+
+		<section class="project-section">
+			<h2>项目链接</h2>
+			<ul>
+				<li><a href="https://github.com/XiaofanDelta/OreUIPatcher" target="_blank"
+						rel="noopener noreferrer">GitHub 仓库</a></li>
+				<li><a href="https://github.com/XiaofanDelta/OreUIPatcher/issues" target="_blank"
+						rel="noopener noreferrer">问题反馈 (Issues)</a></li>
+				<li><a href="https://github.com/XiaofanDelta/OreUIPatcher/releases" target="_blank"
+						rel="noopener noreferrer">发布下载 (Releases)</a></li>
+			</ul>
+			<p>许可证: GNU AGPL v3.0</p>
+		</section>
+	</main>
+
+	<picture>
+		<source media="(max-width: 1200px)" srcset="/assets/images/by_delta_mini.png">
+		<img src="/assets/images/by_delta.png" alt="Delta" class="corner-img">
+	</picture>
+
+	<script src="/assets/js/lang-set.js"></script>
+</body>
+
+</html>

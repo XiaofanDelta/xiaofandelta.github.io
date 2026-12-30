@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="VoidThings（无物） - 一个以维度冲突、Meta 元素与解谜为核心的 Minecraft 1.20.1 Forge 剧情/探索模组">
+	<meta name="author" content="XiaofanDelta">
+	<meta name="theme-color" content="#1B1919">
+
+	<link rel="stylesheet" href="/assets/css/main.css">
+	<link rel="icon" type="image/png" href="/assets/images/favicon.png">
+
+	<title>VoidThings（无物）</title>
+</head>
+
+<body>
+	<nav class="navbar">
+		<a class="nav-btn" href="/en/projects/voidthings" data-set-lang="en">English</a>
+		<a class="nav-btn" href="/zh/menu">菜单</a>
+		<a class="nav-btn" href="/zh/about">关于</a>
+		<a class="icon-btn" href="https://github.com/XiaofanDelta" target="_blank" rel="noopener noreferrer"
+			title="GitHub">
+			<img src="/assets/images/icons/github.svg" alt="GitHub">
+		</a>
+	</nav>
+
+	<main class="content">
+		<h1>VoidThings（无物）</h1>
+		<p class="project-desc">一个以维度冲突、Meta 元素与解谜为核心的 Minecraft 剧情/探索模组</p>
+
+		<section class="project-section">
+			<h2>项目介绍</h2>
+			<p>VoidThings（无物）是 Delta 开发的 Minecraft 1.20.1 Forge 模组, 以"维度冲突"、Meta 元素与解谜为核心, 强调诡异氛围与孤独感, 而不是传统的魔法或科技模组. </p>
+			<p>在设定中, 世界原本遵循着稳定的法则; 但某个被遗忘的角落发生了法则冲撞, 留下了介于"存在"与"不存在"之间的物质——虚空 (Void). 一颗"蛋"成为开启异变的锚点, 围绕它的探索会一步步揭开世界的异常. 模组灵感来自《Deltarune》与《OneShot》. </p>
+		</section>
+
+		<section class="project-section">
+			<h2>设定与核心要素</h2>
+			<ul>
+				<li>虚空 (Void): 介于"存在"与"不存在"之间的物质, 也是整个模组世界观的起点. </li>
+				<li>异常的蛋: 开启一切异变的锚点. 将蛋丢入原版水源, 水会被污染为带有黑白故障噪点的异常之水, 蛋则退化为普通鸡蛋. </li>
+				<li>暗影残响: 与梦魇维度相关的负面效果, 会带来移动减速、反胃等症状, 在主世界天亮后自动消除; 已在 1.0.0 中实现. </li>
+				<li>德润指数 (DP): 衡量玩家受异世界法则侵蚀程度的数值, 计划与睡眠、梦魇维度等玩法联动, 目前仍在开发中. </li>
+			</ul>
+		</section>
+
+		<section class="project-section">
+			<h2>开发进度</h2>
+			<p>当前版本为 <code>1.0.0</code>, 已完成基础内容与一部分核心系统, 完整的剧情、维度和玩法仍在开发中: </p>
+			<ul>
+				<li>基础物品与方块: 空之锭、空之粒、空之板、空之碎片等材料, 以及树、基石、基石砖、安全玻璃、虚空基岩等方块</li>
+				<li>异常之水 (<code>void_things:water</code>): 流体、液块与水桶, 使用静态黑白故障噪点贴图</li>
+				<li>暗影残响效果, 以及"蛋"落入原版水源的污染交互</li>
+				<li>注册层迁移至 Registrate + Nebula Libs, 数据生成迁移至 Datagen, 统一生成方块状态、模型、战利品表与语言文件</li>
+				<li>虚空基岩交互改为数据驱动的世界交互配方, 支持 JEI 查看, 工具白名单由标签控制</li>
+				<li>美术资产已就绪: 黑白锭、黑白方块、黑化方块纹理、暗影残响图标与异常之水贴图等</li>
+				<li>新增协作规范、更新日志、整合包作者指南与示例数据包</li>
+			</ul>
+			<p>后续计划推进黑白化方块、德润指数 (DP) 系统、维度与世界、机器和终局内容. 具体进度以仓库中的开发待办为准. </p>
+		</section>
+
+		<section class="project-section">
+			<h2>版本信息</h2>
+			<ul>
+				<li>模组版本: <code>1.0.0</code> (模组 ID <code>void_things</code>) </li>
+				<li>Minecraft <code>1.20.1</code> · Forge <code>47.4.10</code> · Java <code>17</code></li>
+				<li>核心依赖: Nebula Libs <code>2.6.15</code>、Registrate <code>MC1.20-1.3.3</code></li>
+				<li>JEI 集成版本: <code>15.49.0.188</code></li>
+			</ul>
+		</section>
+
+		<section class="project-section">
+			<h2>构建与运行</h2>
+			<ul>
+				<li>构建: <code>./gradlew build</code>, 产物位于 <code>build/libs/</code></li>
+				<li>启动客户端: <code>./gradlew runClient</code>; 启动服务端: <code>./gradlew runServer</code></li>
+				<li>数据生成: <code>./gradlew runData</code>, 重新生成语言文件、模型与战利品表等</li>
+				<li>开发环境: ForgeGradle <code>6.0.24</code>, 代码格式与协作要求见仓库的协作规范</li>
+			</ul>
+		</section>
+
+		<section class="project-section">
+			<h2>项目链接</h2>
+			<ul>
+				<li><a href="https://github.com/XiaofanDelta/VoidThings" target="_blank"
+						rel="noopener noreferrer">GitHub 仓库</a></li>
+				<li><a href="https://github.com/XiaofanDelta/VoidThings/issues" target="_blank"
+						rel="noopener noreferrer">问题反馈 (Issues)</a></li>
+				<li><a href="https://github.com/XiaofanDelta/VoidThings/blob/main/UpdateLogs.md" target="_blank"
+						rel="noopener noreferrer">更新日志 (UpdateLogs.md)</a></li>
+				<li><a href="https://github.com/XiaofanDelta/VoidThings/blob/main/CONTRIBUTING.md" target="_blank"
+						rel="noopener noreferrer">协作规范 (CONTRIBUTING.md)</a></li>
+				<li><a href="https://github.com/XiaofanDelta/VoidThings/blob/main/docs/modpack-guide/README.md" target="_blank"
+						rel="noopener noreferrer">整合包作者指南 (modpack-guide)</a></li>
+			</ul>
+			<p>许可证: GNU LGPL v3</p>
+		</section>
+	</main>
+
+	<picture>
+		<source media="(max-width: 1200px)" srcset="/assets/images/by_delta_mini.png">
+		<img src="/assets/images/by_delta.png" alt="Delta" class="corner-img">
+	</picture>
+
+	<script src="/assets/js/lang-set.js"></script>
+</body>
+
+</html>
