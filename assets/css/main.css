@@ -59,9 +59,11 @@ body {
 /* 导航栏 */
 .navbar {
 	display: flex;
-	flex-wrap: wrap;
+	flex-wrap: nowrap;
 	align-items: center;
 	gap: 8px 12px;
+	overflow-x: auto;
+	scrollbar-width: none;
 	position: fixed;
 	top: 0;
 	left: 0;
@@ -70,6 +72,10 @@ body {
 	padding: 12px 20px;
 	background-color: var(--navbar-bg);
 	border-bottom: 1px solid var(--navbar-border);
+}
+
+.navbar::-webkit-scrollbar {
+	display: none;
 }
 
 .navbar .nav-btn,
