@@ -18,6 +18,7 @@ XiaofanDelta 的个人主页, 一个手写的纯静态网站: 只使用原生 HT
 | 路径 | 页面 |
 | :--- | :--- |
 | `/` | 语言检测与重定向页 |
+| `/404.html` | 自定义 404 页面（GitHub Pages 对未知路径自动使用） |
 | `/zh/menu`、`/en/menu` | 中文 / 英文主菜单 |
 | `/zh/about`、`/en/about` | 中文 / 英文关于页 |
 | `/zh/projects/dtale`、`/en/projects/dtale` | DTale 项目详情 |
@@ -31,6 +32,7 @@ XiaofanDelta 的个人主页, 一个手写的纯静态网站: 只使用原生 HT
 ```text
 .
 ├── index.html                  # 入口与语言重定向页
+├── 404.html                    # 自定义 404 页面
 ├── assets/
 │   ├── css/main.css            # 全站样式 (主题变量与各区块样式) 
 │   ├── js/
